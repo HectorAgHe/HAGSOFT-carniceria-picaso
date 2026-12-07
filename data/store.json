@@ -1,6 +1,6 @@
 {
-  "name": "Carnicería Picazo",
-  "shortName": "Picazo",
+  "name": "Carnicería Picaso",
+  "shortName": "Picaso",
   "heroTitle": "Cortes frescos para tu mesa",
   "tagline": "Arma tu pedido y envíalo por WhatsApp.",
   "whatsapp": "",
@@ -18,4 +18,4 @@
     "sheetCsvUrl": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTa793myxOf2zbIN_0JN8T_bZ-AZNWWXFCI8M07gW2nXd9dvB9MZKEPKDaNjQkLleC0J2t2yMP5WEwM/pub?gid=322243665&single=true&output=csv",
     "cacheSeconds": 60
   }
-}
+} 
