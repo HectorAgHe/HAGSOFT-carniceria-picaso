@@ -1,0 +1,58 @@
+{
+  "_info": "Biblioteca de imágenes genéricas por corte. Las imágenes van en public/img/cortes/<archivo>. Formato recomendado: WebP cuadrado 800x800, corte recortado con fondo transparente. 'alias' son las palabras que, si aparecen en el nombre del producto, asignan esta imagen automáticamente. En el Sheet/JSON puedes forzar una imagen escribiendo la clave (key) en la columna 'imagen'.",
+  "basePath": "/img/cortes/",
+  "categorias": {
+    "res": ["res", "bovino", "vacuno", "beef", "res-y-ternera"],
+    "cerdo": ["cerdo", "puerco", "porcino"],
+    "pollo": ["pollo", "ave", "aves"],
+    "embutidos": ["embutido", "embutidos", "salchichoneria", "carnes frias"]
+  },
+  "cortes": [
+    { "key": "ribeye", "categoria": "res", "imagen": "res/ribeye.webp", "alias": ["ribeye", "rib eye", "rib-eye", "ojo de costilla"] },
+    { "key": "new-york", "categoria": "res", "imagen": "res/new-york.webp", "alias": ["new york", "newyork", "strip", "chuleta de res"] },
+    { "key": "t-bone", "categoria": "res", "imagen": "res/t-bone.webp", "alias": ["t bone", "tbone", "porterhouse"] },
+    { "key": "tomahawk", "categoria": "res", "imagen": "res/tomahawk.webp", "alias": ["tomahawk"] },
+    { "key": "sirloin", "categoria": "res", "imagen": "res/sirloin.webp", "alias": ["sirloin", "aguayon"] },
+    { "key": "picana", "categoria": "res", "imagen": "res/picana.webp", "alias": ["picana", "picanha", "colita de cuadril"] },
+    { "key": "filete-res", "categoria": "res", "imagen": "res/filete.webp", "alias": ["filete", "file mignon", "filet mignon", "tenderloin"] },
+    { "key": "arrachera", "categoria": "res", "imagen": "res/arrachera.webp", "alias": ["arrachera", "falda de res", "skirt"] },
+    { "key": "diezmillo", "categoria": "res", "imagen": "res/diezmillo.webp", "alias": ["diezmillo", "chuck"] },
+    { "key": "aguja", "categoria": "res", "imagen": "res/aguja.webp", "alias": ["aguja", "aguja nortena"] },
+    { "key": "costilla-res", "categoria": "res", "imagen": "res/costilla.webp", "alias": ["costilla", "costillar", "short rib", "agujas cargadas"] },
+    { "key": "bistec-res", "categoria": "res", "imagen": "res/bistec.webp", "alias": ["bistec", "bisteces", "bistek", "pulpa", "bola"] },
+    { "key": "milanesa-res", "categoria": "res", "imagen": "res/milanesa.webp", "alias": ["milanesa", "milanesas"] },
+    { "key": "molida-res", "categoria": "res", "imagen": "res/molida.webp", "alias": ["molida", "picadillo", "carne molida"] },
+    { "key": "suadero", "categoria": "res", "imagen": "res/suadero.webp", "alias": ["suadero"] },
+    { "key": "cecina", "categoria": "res", "imagen": "res/cecina.webp", "alias": ["cecina"] },
+    { "key": "chambarete", "categoria": "res", "imagen": "res/chambarete.webp", "alias": ["chambarete", "chamorro de res", "ossobuco"] },
+    { "key": "falda-res", "categoria": "res", "imagen": "res/falda.webp", "alias": ["falda"] },
+    { "key": "lengua-res", "categoria": "res", "imagen": "res/lengua.webp", "alias": ["lengua"] },
+    { "key": "higado-res", "categoria": "res", "imagen": "res/higado.webp", "alias": ["higado"] },
+
+    { "key": "costilla-cerdo", "categoria": "cerdo", "imagen": "cerdo/costilla.webp", "alias": ["costilla", "costillas", "costillar", "spare rib", "baby back"] },
+    { "key": "chuleta-cerdo", "categoria": "cerdo", "imagen": "cerdo/chuleta.webp", "alias": ["chuleta", "chuletas", "chuleton"] },
+    { "key": "lomo-cerdo", "categoria": "cerdo", "imagen": "cerdo/lomo.webp", "alias": ["lomo", "cabeza de lomo"] },
+    { "key": "pierna-cerdo", "categoria": "cerdo", "imagen": "cerdo/pierna.webp", "alias": ["pierna"] },
+    { "key": "espaldilla", "categoria": "cerdo", "imagen": "cerdo/espaldilla.webp", "alias": ["espaldilla", "paleta"] },
+    { "key": "maciza", "categoria": "cerdo", "imagen": "cerdo/maciza.webp", "alias": ["maciza", "carnitas"] },
+    { "key": "filete-cerdo", "categoria": "cerdo", "imagen": "cerdo/filete.webp", "alias": ["filete", "solomillo"] },
+    { "key": "pastor", "categoria": "cerdo", "imagen": "cerdo/pastor.webp", "alias": ["pastor", "adobada", "adobado"] },
+    { "key": "tocino", "categoria": "cerdo", "imagen": "cerdo/tocino.webp", "alias": ["tocino", "panceta", "pancita de cerdo"] },
+    { "key": "codillo", "categoria": "cerdo", "imagen": "cerdo/codillo.webp", "alias": ["codillo", "chamorro"] },
+    { "key": "manitas", "categoria": "cerdo", "imagen": "cerdo/manitas.webp", "alias": ["manitas", "patitas"] },
+    { "key": "molida-cerdo", "categoria": "cerdo", "imagen": "cerdo/molida.webp", "alias": ["molida"] },
+
+    { "key": "pechuga", "categoria": "pollo", "imagen": "pollo/pechuga.webp", "alias": ["pechuga", "pechugas"] },
+    { "key": "pierna-muslo", "categoria": "pollo", "imagen": "pollo/pierna-muslo.webp", "alias": ["pierna", "muslo", "piernas", "muslos"] },
+    { "key": "alas", "categoria": "pollo", "imagen": "pollo/alas.webp", "alias": ["ala", "alas", "alitas"] },
+    { "key": "pollo-entero", "categoria": "pollo", "imagen": "pollo/entero.webp", "alias": ["entero", "pollo entero"] },
+    { "key": "milanesa-pollo", "categoria": "pollo", "imagen": "pollo/milanesa.webp", "alias": ["milanesa", "milanesas", "empanizado"] },
+    { "key": "molida-pollo", "categoria": "pollo", "imagen": "pollo/molida.webp", "alias": ["molida"] },
+    { "key": "menudencias", "categoria": "pollo", "imagen": "pollo/menudencias.webp", "alias": ["menudencia", "menudencias", "molleja", "mollejas", "higados"] },
+
+    { "key": "chorizo", "categoria": "embutidos", "imagen": "embutidos/chorizo.webp", "alias": ["chorizo"] },
+    { "key": "longaniza", "categoria": "embutidos", "imagen": "embutidos/longaniza.webp", "alias": ["longaniza"] },
+    { "key": "salchicha", "categoria": "embutidos", "imagen": "embutidos/salchicha.webp", "alias": ["salchicha", "salchichas"] },
+    { "key": "jamon", "categoria": "embutidos", "imagen": "embutidos/jamon.webp", "alias": ["jamon"] }
+  ]
+}

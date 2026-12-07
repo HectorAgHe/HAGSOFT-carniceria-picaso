@@ -1,0 +1,176 @@
+<section class="checkout">
+  <div class="container">
+    <a routerLink="/" fragment="catalogo" class="back"><app-icon name="back" /> Seguir comprando</a>
+
+    @if (!cart.ready() || catalog.loading()) {
+      <div class="loading card">Cargando tu pedido…</div>
+    } @else if (order(); as o) {
+      <!-- ============ Paso 2: enviar / respaldo ============ -->
+      <div class="sent">
+        <div class="sent-head">
+          <span class="eyebrow">Pedido {{ o.folio }}</span>
+          <h1 class="display title">Envía tu pedido</h1>
+          <p class="muted">
+            Revisa que todo esté bien y envíalo como imagen por WhatsApp.
+            @switch (sendMode()) {
+              @case ('share') {
+                Se abrirá el menú de compartir: elige <b>WhatsApp</b>
+                @if (hasWhatsappNumber()) { y el chat de {{ catalog.store().name }}. } @else { y el chat de la carnicería. }
+              }
+              @case ('paste') {
+                Copiaremos la imagen y abriremos el chat; solo <b>pégala (Ctrl+V)</b> y envía.
+              }
+              @default {
+                Descargaremos la imagen y abriremos el chat; <b>adjúntala</b> y envía.
+              }
+            }
+          </p>
+        </div>
+
+        <div class="sent-grid">
+          <div class="options card">
+            <button type="button" class="btn btn-wa btn-block" (click)="sendImage()" [disabled]="!imageBlob() || busy()">
+              <app-icon name="whatsapp" />
+              @if (!imageBlob() && !imageFailed()) {
+                Preparando imagen…
+              } @else if (busy() === 'send') {
+                Abriendo…
+              } @else {
+                Enviar imagen por WhatsApp
+              }
+            </button>
+
+            @if (pasteHint() === 'paste') {
+              <p class="hint-box"><app-icon name="check" /><span>Imagen copiada. En el chat de WhatsApp presiona <b>Ctrl+V</b> (o clic derecho → Pegar) y envía.</span></p>
+            } @else if (pasteHint() === 'download') {
+              <p class="hint-box"><app-icon name="download" /><span>Imagen descargada. En el chat de WhatsApp adjúntala con el clip 📎 y envía.</span></p>
+            }
+            @if (imageFailed()) {
+              <p class="hint-box warn"><span>No se pudo generar la imagen en este navegador. Envía el pedido como texto.</span></p>
+            }
+
+            <button type="button" class="btn btn-ghost btn-block" (click)="sendText()">
+              <app-icon name="list" /> Enviar como texto
+            </button>
+
+            <p class="or">Otras opciones</p>
+
+            <button type="button" class="btn btn-ghost btn-block" (click)="downloadImage()" [disabled]="busy()">
+              <app-icon name="download" /> {{ busy() === 'image' ? 'Generando…' : 'Descargar imagen (PNG)' }}
+            </button>
+            <button type="button" class="btn btn-ghost btn-block" (click)="copyText()">
+              <app-icon name="copy" /> Copiar texto del pedido
+            </button>
+
+            <hr />
+
+            <button type="button" class="btn btn-red btn-block" (click)="finish()">
+              <app-icon name="check" /> Ya lo envié · Nuevo pedido
+            </button>
+            <button type="button" class="link" (click)="editOrder()">Editar pedido</button>
+          </div>
+
+          <div class="preview">
+            <app-order-ticket [order]="o" [store]="catalog.store()" />
+          </div>
+        </div>
+      </div>
+    } @else if (cart.isEmpty() && !cart.unavailable().length) {
+      <div class="empty card">
+        <app-icon name="cart" />
+        <h1 class="display">Tu pedido está vacío</h1>
+        <p class="muted">Agrega cortes del catálogo para armar tu pedido.</p>
+        <a routerLink="/" fragment="catalogo" class="btn btn-red">Ver catálogo</a>
+      </div>
+    } @else {
+      <!-- ============ Paso 1: datos + resumen ============ -->
+      <h1 class="display title">Completa tu pedido</h1>
+
+      <div class="layout">
+        <form class="card form" [formGroup]="form" (ngSubmit)="continueToSend()" novalidate>
+          <h2 class="card-title">Tus datos</h2>
+
+          <div class="field">
+            <label for="f-name">Nombre *</label>
+            <input id="f-name" class="input" formControlName="name" autocomplete="name" [class.invalid]="invalid('name')" />
+            @if (invalid('name')) {
+              <span class="error-text">Escribe tu nombre.</span>
+            }
+          </div>
+
+          <div class="field">
+            <label for="f-phone">Teléfono (opcional)</label>
+            <input id="f-phone" class="input" type="tel" inputmode="tel" formControlName="phone" autocomplete="tel" placeholder="10 dígitos" [class.invalid]="invalid('phone')" />
+            @if (invalid('phone')) {
+              <span class="error-text">Revisa el número (mínimo 10 dígitos).</span>
+            }
+          </div>
+
+          @if (catalog.store().delivery.pickup && catalog.store().delivery.homeDelivery) {
+            <fieldset class="field">
+              <legend>¿Cómo lo recibes?</legend>
+              <div class="seg">
+                <label [class.on]="!isDelivery()">
+                  <input type="radio" formControlName="delivery" value="pickup" />
+                  <app-icon name="store" /> Recoger en tienda
+                </label>
+                <label [class.on]="isDelivery()">
+                  <input type="radio" formControlName="delivery" value="delivery" />
+                  <app-icon name="truck" /> A domicilio
+                </label>
+              </div>
+            </fieldset>
+          }
+
+          @if (isDelivery()) {
+            <div class="field">
+              <label for="f-address">Dirección de entrega *</label>
+              <textarea id="f-address" class="input" formControlName="address" rows="2" autocomplete="street-address" placeholder="Calle, número, colonia y referencias" [class.invalid]="invalid('address')"></textarea>
+              @if (invalid('address')) {
+                <span class="error-text">Necesitamos la dirección para la entrega.</span>
+              }
+            </div>
+          }
+
+          <div class="field">
+            <label for="f-when">¿Para cuándo? (opcional)</label>
+            <input id="f-when" class="input" formControlName="when" placeholder="Ej. hoy 2:00 pm, sábado en la mañana" />
+          </div>
+
+          <div class="field">
+            <label for="f-notes">Notas (opcional)</label>
+            <textarea id="f-notes" class="input" formControlName="notes" rows="2" placeholder="Algo más que debamos saber"></textarea>
+          </div>
+
+          <p class="hint">Tus datos solo se usan para armar el mensaje del pedido; no se guardan en este sitio.</p>
+        </form>
+
+        <aside class="card summary">
+          <h2 class="card-title">Resumen</h2>
+          <app-cart-lines [currency]="catalog.currency()" />
+
+          <div class="totals">
+            @if (cart.savings() > 0) {
+              <div class="row save"><span>Ahorras</span><span>{{ cart.savings() | money: catalog.currency() }}</span></div>
+            }
+            <div class="row total"><span>Total estimado</span><span>{{ cart.total() | money: catalog.currency() }}</span></div>
+            @if (catalog.store().orderNote) {
+              <p class="hint">{{ catalog.store().orderNote }}</p>
+            }
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn-wa btn-block" (click)="continueToSend()" [disabled]="cart.isEmpty()">
+              <app-icon name="whatsapp" /> Continuar para enviar
+            </button>
+            <p class="hint center">En el siguiente paso verás tu pedido como imagen antes de enviarlo.</p>
+          </div>
+        </aside>
+      </div>
+    }
+  </div>
+
+  @if (toast()) {
+    <div class="toast" role="status">{{ toast() }}</div>
+  }
+</section>

@@ -1,0 +1,99 @@
+{
+  "currency": "MXN",
+  "categories": [
+    {
+      "id": "cat-res",
+      "name": "Carne de res",
+      "slug": "carne-de-res",
+      "products": [
+        {
+          "id": "res-01",
+          "name": "Ribeye Prime",
+          "cut": "Corte fino",
+          "unit": "kg",
+          "price": 420.0,
+          "inStock": true,
+          "promo": {
+            "price": 389.0,
+            "label": "Fin de semana",
+            "endsAt": "2026-12-31"
+          }
+        },
+        {
+          "id": "res-02",
+          "name": "Arrachera Marinada",
+          "cut": "Falda / Asar",
+          "unit": "kg",
+          "price": 295.0,
+          "inStock": true
+        },
+        {
+          "id": "res-03",
+          "name": "Diezmillo sin hueso",
+          "cut": "Guarnición / Asar",
+          "unit": "kg",
+          "price": 215.0,
+          "inStock": false
+        }
+      ]
+    },
+    {
+      "id": "cat-cerdo",
+      "name": "Carne de cerdo",
+      "slug": "carne-de-cerdo",
+      "products": [
+        {
+          "id": "cer-01",
+          "name": "Costilla cargada",
+          "cut": "Costillar",
+          "unit": "kg",
+          "price": 148.0,
+          "inStock": true
+        },
+        {
+          "id": "cer-02",
+          "name": "Chuletón ahumado",
+          "cut": "Chuleta",
+          "unit": "kg",
+          "price": 162.0,
+          "inStock": true,
+          "promo": {
+            "price": 149.0,
+            "label": "Oferta"
+          }
+        },
+        {
+          "id": "cer-03",
+          "name": "Espaldilla en trozos",
+          "cut": "Guarnición / Carnitas",
+          "unit": "kg",
+          "price": 134.0,
+          "inStock": true
+        }
+      ]
+    },
+    {
+      "id": "cat-pollo",
+      "name": "Pollo",
+      "slug": "pollo",
+      "products": [
+        {
+          "id": "pol-01",
+          "name": "Pechuga sin hueso",
+          "cut": "Fileteada o entera",
+          "unit": "kg",
+          "price": 139.0,
+          "inStock": true
+        },
+        {
+          "id": "pol-02",
+          "name": "Pollo entero",
+          "cut": "Pieza",
+          "unit": "pz",
+          "price": 165.0,
+          "inStock": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+<app-header />
+
+<main>
+  <router-outlet />
+</main>
+
+<app-footer />
+<app-cart-drawer />
+
+@if (showMobileBar()) {
+  <button type="button" class="mobile-bar" (click)="cart.open()">
+    <span class="count">{{ cart.count() }}</span>
+    <span>Ver mi pedido</span>
+    <strong>{{ cart.total() | money: catalog.currency() }}</strong>
+    <app-icon name="arrow" />
+  </button>
+}

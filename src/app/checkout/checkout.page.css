@@ -1,0 +1,271 @@
+.checkout {
+  padding: 28px 0 96px;
+  min-height: calc(100svh - var(--header-h));
+  background: radial-gradient(70% 40% at 100% 0%, rgba(160, 18, 24, 0.16), transparent 70%), var(--ink-900);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.92rem;
+  --icon-size: 18px;
+}
+
+.back:hover {
+  color: var(--cream);
+}
+
+.title {
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  margin: 18px 0 24px;
+}
+
+.card-title {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  gap: 24px;
+  align-items: start;
+}
+
+.form {
+  display: grid;
+  gap: 18px;
+  padding: 24px;
+}
+
+fieldset.field {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+legend {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.seg label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.15s;
+}
+
+.seg label.on {
+  border-color: var(--copper);
+  background: rgba(210, 154, 109, 0.1);
+  color: var(--copper-2);
+}
+
+.seg input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.seg label:focus-within {
+  outline: 2px solid var(--copper-2);
+  outline-offset: 2px;
+}
+
+.summary {
+  position: sticky;
+  top: calc(var(--header-h) + 16px);
+  padding: 24px;
+}
+
+.totals {
+  display: grid;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  font-variant-numeric: tabular-nums;
+}
+
+.save {
+  color: var(--ok);
+  font-size: 0.92rem;
+}
+
+.total {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.actions {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.loading,
+.empty {
+  margin-top: 24px;
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  --icon-size: 44px;
+}
+
+.empty h1 {
+  font-size: 2rem;
+  color: var(--cream);
+}
+
+.empty p {
+  margin: 0;
+}
+
+/* ---------- Paso 2 ---------- */
+
+.sent-head {
+  margin: 18px 0 24px;
+  max-width: 680px;
+}
+
+.sent-head .title {
+  margin: 6px 0 10px;
+}
+
+.sent-head p {
+  margin: 0;
+}
+
+.sent-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.options {
+  display: grid;
+  gap: 10px;
+  padding: 22px;
+}
+
+.or {
+  margin: 8px 0 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+}
+
+hr {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 6px 0;
+}
+
+.link {
+  justify-self: center;
+  border: 0;
+  background: none;
+  color: var(--copper);
+  cursor: pointer;
+  padding: 6px;
+  font-size: 0.92rem;
+}
+
+.preview {
+  display: flex;
+  justify-content: center;
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  background: repeating-linear-gradient(45deg, var(--ink-850) 0 12px, var(--ink-800) 12px 24px);
+  overflow-x: auto;
+}
+
+.preview app-order-ticket {
+  box-shadow: var(--shadow);
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 80;
+  transform: translateX(-50%);
+  max-width: calc(100% - 32px);
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: var(--cream);
+  color: var(--ink-900);
+  font-weight: 600;
+  box-shadow: var(--shadow);
+}
+
+@media (max-width: 900px) {
+  .layout,
+  .sent-grid {
+    grid-template-columns: 1fr;
+  }
+  .summary {
+    position: static;
+  }
+  .preview {
+    padding: 12px;
+  }
+}
+
+.hint-box {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(37, 211, 102, 0.1);
+  border: 1px solid rgba(37, 211, 102, 0.35);
+  font-size: 0.88rem;
+  --icon-size: 18px;
+}
+
+.hint-box.warn {
+  background: rgba(224, 38, 44, 0.12);
+  border-color: rgba(224, 38, 44, 0.35);
+}
+
+.hint.center {
+  margin: 0;
+  text-align: center;
+}

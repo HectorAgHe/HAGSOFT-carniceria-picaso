@@ -1,0 +1,21 @@
+{
+  "name": "Carnicería Picazo",
+  "shortName": "Picazo",
+  "heroTitle": "Cortes frescos para tu mesa",
+  "tagline": "Arma tu pedido y envíalo por WhatsApp.",
+  "whatsapp": "",
+  "phoneDisplay": "",
+  "address": "",
+  "mapsUrl": "",
+  "hours": [],
+  "delivery": {
+    "pickup": true,
+    "homeDelivery": true
+  },
+  "orderNote": "Los productos por kilo se pesan al surtir; el total puede variar ligeramente.",
+  "catalog": {
+    "source": "sheet",
+    "sheetCsvUrl": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTa793myxOf2zbIN_0JN8T_bZ-AZNWWXFCI8M07gW2nXd9dvB9MZKEPKDaNjQkLleC0J2t2yMP5WEwM/pub?gid=322243665&single=true&output=csv",
+    "cacheSeconds": 60
+  }
+}

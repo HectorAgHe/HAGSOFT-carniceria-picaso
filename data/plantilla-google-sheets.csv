@@ -1,0 +1,9 @@
+﻿categoria,id,nombre,corte,unidad,precio,disponible,precio_promo,etiqueta_promo,promo_hasta,descripcion,imagen,incremento,minimo
+Carne de res,res-01,Ribeye Prime,Corte fino,kg,420,si,389,Fin de semana,2026-12-31,,,,
+Carne de res,res-02,Arrachera Marinada,Falda / Asar,kg,295,si,,,,,,,
+Carne de res,res-03,Diezmillo sin hueso,Guarnición / Asar,kg,215,no,,,,,,,
+Carne de cerdo,cer-01,Costilla cargada,Costillar,kg,148,si,,,,,,,
+Carne de cerdo,cer-02,Chuletón ahumado,Chuleta,kg,162,si,149,Oferta,,,,,
+Carne de cerdo,cer-03,Espaldilla en trozos,Guarnición / Carnitas,kg,134,si,,,,,,,
+Pollo,pol-01,Pechuga sin hueso,Fileteada o entera,kg,139,si,,,,,,,
+Pollo,pol-02,Pollo entero,Pieza,pz,165,si,,,,,,,
