@@ -204,6 +204,15 @@ textarea {
   --bg: #3be07b;
 }
 
+.btn-copper {
+  --bg: var(--copper);
+  --fg: #2a1a10;
+}
+
+.btn-copper:hover {
+  --bg: var(--copper-2);
+}
+
 .btn-dark {
   --bg: var(--ink-950);
   --fg: var(--cream);

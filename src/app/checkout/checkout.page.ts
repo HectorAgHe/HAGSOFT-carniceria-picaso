@@ -73,6 +73,12 @@ export class CheckoutPage {
   protected readonly pasteHint = signal<SendMode | null>(null);
 
   protected readonly hasWhatsappNumber = computed(() => !!this.catalog.store().whatsapp.replace(/\D/g, ''));
+  /** Celular/tableta: cambia las instrucciones de pegado (mantener presionado en vez de Ctrl+V). */
+  protected readonly isTouch = signal(false);
+  /** Ofrecer "Compartir imagen" como alternativa cuando el modo principal es pegar en el chat. */
+  protected readonly canShareAlt = signal(false);
+  /** El cliente ya descargó la imagen de este pedido (paso 1). */
+  protected readonly downloaded = signal(false);
 
   constructor() {
     // Si la tienda solo ofrece una modalidad, se preselecciona.
@@ -80,6 +86,8 @@ export class CheckoutPage {
     if (!d.pickup && d.homeDelivery) this.form.controls.delivery.setValue('delivery');
     if (typeof window !== 'undefined') {
       this.sendMode.set(this.orders.imageSendMode());
+      this.isTouch.set(this.orders.isTouch());
+      this.canShareAlt.set(this.orders.canShareFiles());
     }
 
     // Al generar el pedido se renderiza el PNG en segundo plano.
@@ -90,6 +98,7 @@ export class CheckoutPage {
       this.imageBlob.set(null);
       this.imageFailed.set(false);
       this.pasteHint.set(null);
+      this.downloaded.set(false);
       if (order) void this.prerender(order.folio);
     });
 
@@ -153,11 +162,14 @@ export class CheckoutPage {
         case 'paste':
           // Primero copiar (requiere que la página tenga el foco) y luego abrir el chat.
           await this.orders.copyImage(blob);
+          // En celular, además, la imagen queda en la galería por si el cliente
+          // no se salta el paso 1: el saludo le pide adjuntarla desde ahí.
+          if (this.isTouch() && !this.downloaded()) this.saveImage(blob, order);
           this.orders.openWhatsapp(this.orders.whatsappUrl(order, caption));
           this.pasteHint.set('paste');
           break;
         case 'download':
-          this.orders.downloadBlob(blob, this.orders.fileName(order));
+          if (!this.downloaded()) this.saveImage(blob, order);
           this.orders.openWhatsapp(this.orders.whatsappUrl(order, caption));
           this.pasteHint.set('download');
           break;
@@ -166,11 +178,35 @@ export class CheckoutPage {
       if ((err as DOMException)?.name === 'AbortError') return; // el cliente cerró el menú
       console.error(err);
       if (this.sendMode() === 'paste') {
-        // Sin permiso de portapapeles: se cambia a descargar + adjuntar.
-        this.sendMode.set('download');
-        this.flash('No se pudo copiar la imagen. Presiona de nuevo para descargarla y adjuntarla.');
+        // Sin permiso de portapapeles: en celular se cambia al menú de compartir;
+        // en computadora, a descargar + adjuntar.
+        const fallback: SendMode = this.isTouch() && this.canShareAlt() ? 'share' : 'download';
+        this.sendMode.set(fallback);
+        this.flash(
+          fallback === 'share'
+            ? 'No se pudo copiar la imagen. Presiona de nuevo para compartirla.'
+            : 'No se pudo copiar la imagen. Presiona de nuevo para descargarla y adjuntarla.',
+        );
       } else {
         this.flash('No se pudo enviar la imagen. Usa “Enviar como texto”.');
+      }
+    } finally {
+      this.busy.set(null);
+    }
+  }
+
+  /** Alternativa en celular: menú de compartir (el cliente elige el chat). */
+  protected async shareImage(): Promise<void> {
+    const order = this.order();
+    const blob = this.imageBlob();
+    if (!order || !blob || this.busy()) return;
+    this.busy.set('send');
+    try {
+      await this.orders.shareImage(blob, order);
+    } catch (err) {
+      if ((err as DOMException)?.name !== 'AbortError') {
+        console.error(err);
+        this.flash('No se pudo compartir la imagen. Usa “Descargar imagen”.');
       }
     } finally {
       this.busy.set(null);
@@ -190,9 +226,14 @@ export class CheckoutPage {
     await this.withTicket(async (el) => {
       this.busy.set('image');
       const blob = this.imageBlob() ?? (await this.orders.renderImage(el));
-      this.orders.downloadBlob(blob, this.orders.fileName(order));
-      this.flash('Imagen descargada. Envíala por WhatsApp o el medio que prefieras.');
+      this.saveImage(blob, order);
+      this.flash('Imagen guardada. Ahora envíala por WhatsApp.');
     });
+  }
+
+  private saveImage(blob: Blob, order: Order): void {
+    this.orders.downloadBlob(blob, this.orders.fileName(order));
+    this.downloaded.set(true);
   }
 
   protected async copyText(): Promise<void> {

@@ -208,7 +208,8 @@ hr {
 
 .preview {
   display: flex;
-  justify-content: center;
+  /* safe: si el ticket no cabe, se alinea a la izquierda en vez de recortarse por ambos lados */
+  justify-content: safe center;
   padding: 24px;
   border-radius: var(--radius-lg);
   background: repeating-linear-gradient(45deg, var(--ink-850) 0 12px, var(--ink-800) 12px 24px);
@@ -216,6 +217,9 @@ hr {
 }
 
 .preview app-order-ticket {
+  /* min-width: 0 permite que el ticket (400px, max-width: 100%) se encoja en pantallas angostas */
+  flex: 0 1 400px;
+  min-width: 0;
   box-shadow: var(--shadow);
 }
 

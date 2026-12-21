@@ -51,6 +51,20 @@ import { MoneyPipe, QtyPipe, UnitLabelPipe } from '../shared/pipes';
       }
     </ul>
 
+    @if (cart.lines().length > 1) {
+      <div class="clear-all">
+        @if (confirmClear()) {
+          <span>¿Quitar todos los productos?</span>
+          <button type="button" class="btn btn-red btn-sm" (click)="clearAll()">Sí, vaciar</button>
+          <button type="button" class="btn btn-ghost btn-sm" (click)="confirmClear.set(false)">Cancelar</button>
+        } @else {
+          <button type="button" class="clear-link" (click)="confirmClear.set(true)">
+            <app-icon name="trash" /> Vaciar carrito
+          </button>
+        }
+      </div>
+    }
+
     @if (cart.unavailable().length) {
       <div class="warn">
         <p>
@@ -65,6 +79,33 @@ import { MoneyPipe, QtyPipe, UnitLabelPipe } from '../shared/pipes';
     }
   `,
   styles: `
+    .clear-all {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      padding-top: 10px;
+      font-size: 0.88rem;
+    }
+    .clear-all span {
+      margin-right: auto;
+    }
+    .clear-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 0;
+      background: none;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 6px 0;
+      font: inherit;
+      --icon-size: 16px;
+    }
+    .clear-link:hover {
+      color: var(--red-500);
+    }
     .lines {
       list-style: none;
       margin: 0;
@@ -147,4 +188,11 @@ export class CartLinesComponent {
   protected readonly cart = inject(CartService);
   readonly currency = input('MXN');
   protected readonly editing = signal<string | null>(null);
+  /** Pide confirmación antes de vaciar (evita borrar el pedido por un toque accidental). */
+  protected readonly confirmClear = signal(false);
+
+  protected clearAll(): void {
+    this.cart.clear();
+    this.confirmClear.set(false);
+  }
 }

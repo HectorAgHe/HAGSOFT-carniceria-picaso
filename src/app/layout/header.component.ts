@@ -108,23 +108,56 @@ import { LogoComponent } from './logo.component';
       align-items: center;
       gap: 8px;
     }
+    /*
+     * Botón rectangular con esquinas biseladas (cortadas a 45°).
+     * El bisel se dibuja en ::before con clip-path para no recortar el contador,
+     * que sobresale de la esquina.
+     */
     .cart-btn {
+      --bevel: 9px;
+      --cart-bg: var(--red-600);
       position: relative;
+      isolation: isolate;
       display: inline-flex;
       align-items: center;
       gap: 10px;
       height: 44px;
       padding: 0 18px 0 14px;
       border: 0;
-      border-radius: 999px;
-      background: var(--red-600);
+      background: none;
       color: #fff;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.15s;
+    }
+    .cart-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 45%, rgba(0, 0, 0, 0.18)),
+        var(--cart-bg);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.25),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.25);
+      clip-path: polygon(
+        var(--bevel) 0,
+        calc(100% - var(--bevel)) 0,
+        100% var(--bevel),
+        100% calc(100% - var(--bevel)),
+        calc(100% - var(--bevel)) 100%,
+        var(--bevel) 100%,
+        0 calc(100% - var(--bevel)),
+        0 var(--bevel)
+      );
+      transition: background-color 0.15s;
     }
     .cart-btn:hover {
-      background: var(--red-500);
+      --cart-bg: var(--red-500);
+    }
+    .cart-btn:focus-visible {
+      outline: 2px solid var(--copper-2);
+      outline-offset: 3px;
     }
     .cart-total {
       font-variant-numeric: tabular-nums;

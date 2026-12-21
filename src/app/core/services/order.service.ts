@@ -66,14 +66,17 @@ export class OrderService {
     return out.join('\n');
   }
 
-  /** Mensaje corto que acompaña a la imagen (folio y total para poder buscarlo en el chat). */
+  /**
+   * Saludo que acompaña a la imagen. Invita al cliente a adjuntar la imagen del pedido
+   * (ya descargada en su galería y copiada al portapapeles). El folio permite a la
+   * carnicería relacionar el mensaje con la imagen y buscarlo después en el chat.
+   */
   captionText(order: Order): string {
-    const money = (n: number) => formatMoney(n, order.currency);
     return [
-      `*Pedido ${order.folio}* – ${this.catalog.store().name}`,
-      `Cliente: ${order.customer.name}`,
-      `Total estimado: ${money(order.total)}`,
-      'Te envío la imagen con el detalle del pedido.',
+      `¡Hola! 👋 Acabo de hacer un pedido en ${this.catalog.store().name}.`,
+      `Folio: *${order.folio}*`,
+      `Fecha: ${this.formatDate(order.createdAt)}`,
+      'Te envío la imagen con el detalle 👇',
     ].join('\n');
   }
 
@@ -82,9 +85,18 @@ export class OrderService {
    * Sin número configurado, WhatsApp deja elegir el chat.
    */
   whatsappUrl(order: Order, text = this.toText(order)): string {
-    const phone = (this.catalog.store().whatsapp || '').replace(/\D/g, '');
+    const phone = this.whatsappPhone();
     text = encodeURIComponent(text);
     return phone ? `https://wa.me/${phone}?text=${text}` : `https://wa.me/?text=${text}`;
+  }
+
+  /**
+   * Número de WhatsApp de la tienda en formato internacional, solo dígitos.
+   * wa.me exige la lada del país: un número mexicano de 10 dígitos se completa con 52.
+   */
+  whatsappPhone(): string {
+    const digits = (this.catalog.store().whatsapp || '').replace(/\D/g, '');
+    return digits.length === 10 ? `52${digits}` : digits;
   }
 
   fileName(order: Order): string {
@@ -151,16 +163,27 @@ export class OrderService {
     else window.location.href = url;
   }
 
+  /** true en celulares y tabletas (pantalla táctil como puntero principal). */
+  isTouch(): boolean {
+    return window.matchMedia?.('(pointer: coarse)').matches ?? false;
+  }
+
   /**
    * Cómo enviar la imagen en este dispositivo:
-   * - share: menú nativo de compartir (celulares) → el cliente elige WhatsApp.
-   * - paste: copiar al portapapeles + abrir el chat → el cliente pega con Ctrl+V (computadora).
+   * - paste: copiar al portapapeles + abrir el chat de la tienda (wa.me con su número)
+   *   → el cliente pega la imagen. Es el modo preferido porque el chat ya va elegido.
+   * - share: menú nativo de compartir → el cliente elige WhatsApp y el chat.
+   *   Se usa en celular cuando no hay número configurado o no se puede copiar.
    * - download: descargar el PNG + abrir el chat → el cliente adjunta el archivo.
    */
   imageSendMode(): 'share' | 'paste' | 'download' {
-    const touch = window.matchMedia?.('(pointer: coarse)').matches ?? false;
-    if (touch && this.canShareFiles()) return 'share';
-    if (this.canCopyImage()) return 'paste';
+    const touch = this.isTouch();
+    const canCopy = this.canCopyImage();
+    if (touch) {
+      if (this.whatsappPhone() && canCopy) return 'paste';
+      if (this.canShareFiles()) return 'share';
+    }
+    if (canCopy) return 'paste';
     return 'download';
   }
 

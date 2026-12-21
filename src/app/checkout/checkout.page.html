@@ -11,24 +11,24 @@
           <span class="eyebrow">Pedido {{ o.folio }}</span>
           <h1 class="display title">Envía tu pedido</h1>
           <p class="muted">
-            Revisa que todo esté bien y envíalo como imagen por WhatsApp.
-            @switch (sendMode()) {
-              @case ('share') {
-                Se abrirá el menú de compartir: elige <b>WhatsApp</b>
-                @if (hasWhatsappNumber()) { y el chat de {{ catalog.store().name }}. } @else { y el chat de la carnicería. }
-              }
-              @case ('paste') {
-                Copiaremos la imagen y abriremos el chat; solo <b>pégala (Ctrl+V)</b> y envía.
-              }
-              @default {
-                Descargaremos la imagen y abriremos el chat; <b>adjúntala</b> y envía.
-              }
-            }
+            Revisa que todo esté bien. <b>1.</b> Guarda la imagen del pedido, <b>2.</b> abre el chat de
+            {{ catalog.store().name }} y adjúntala desde tu galería (es la más reciente).
           </p>
         </div>
 
         <div class="sent-grid">
           <div class="options card">
+            <button type="button" class="btn btn-copper btn-block" (click)="downloadImage()" [disabled]="busy()">
+              <app-icon name="download" />
+              @if (busy() === 'image') {
+                Generando…
+              } @else if (downloaded()) {
+                1. Imagen guardada ✓
+              } @else {
+                1. Descargar imagen del pedido
+              }
+            </button>
+
             <button type="button" class="btn btn-wa btn-block" (click)="sendImage()" [disabled]="!imageBlob() || busy()">
               <app-icon name="whatsapp" />
               @if (!imageBlob() && !imageFailed()) {
@@ -36,28 +36,34 @@
               } @else if (busy() === 'send') {
                 Abriendo…
               } @else {
-                Enviar imagen por WhatsApp
+                2. Enviar imagen por WhatsApp
               }
             </button>
 
             @if (pasteHint() === 'paste') {
-              <p class="hint-box"><app-icon name="check" /><span>Imagen copiada. En el chat de WhatsApp presiona <b>Ctrl+V</b> (o clic derecho → Pegar) y envía.</span></p>
+              @if (isTouch()) {
+                <p class="hint-box"><app-icon name="check" /><span>En el chat, toca el clip 📎 → <b>Galería</b> y elige la imagen del pedido (la más reciente). También está copiada: puedes <b>pegarla</b> desde el teclado.</span></p>
+              } @else {
+                <p class="hint-box"><app-icon name="check" /><span>Imagen copiada. En el chat de WhatsApp presiona <b>Ctrl+V</b> (o clic derecho → Pegar) y envía.</span></p>
+              }
             } @else if (pasteHint() === 'download') {
-              <p class="hint-box"><app-icon name="download" /><span>Imagen descargada. En el chat de WhatsApp adjúntala con el clip 📎 y envía.</span></p>
+              <p class="hint-box"><app-icon name="download" /><span>En el chat de WhatsApp adjunta la imagen descargada con el clip 📎 y envía.</span></p>
             }
             @if (imageFailed()) {
               <p class="hint-box warn"><span>No se pudo generar la imagen en este navegador. Envía el pedido como texto.</span></p>
             }
 
             <button type="button" class="btn btn-ghost btn-block" (click)="sendText()">
-              <app-icon name="list" /> Enviar como texto
+              <app-icon name="list" /> 3. Enviar como texto
             </button>
 
             <p class="or">Otras opciones</p>
 
-            <button type="button" class="btn btn-ghost btn-block" (click)="downloadImage()" [disabled]="busy()">
-              <app-icon name="download" /> {{ busy() === 'image' ? 'Generando…' : 'Descargar imagen (PNG)' }}
-            </button>
+            @if (isTouch() && canShareAlt() && sendMode() === 'paste') {
+              <button type="button" class="btn btn-ghost btn-block" (click)="shareImage()" [disabled]="!imageBlob() || busy()">
+                <app-icon name="whatsapp" /> Compartir imagen (elegir chat)
+              </button>
+            }
             <button type="button" class="btn btn-ghost btn-block" (click)="copyText()">
               <app-icon name="copy" /> Copiar texto del pedido
             </button>

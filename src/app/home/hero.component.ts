@@ -7,7 +7,7 @@ import { IconComponent } from '../shared/icon.component';
 /**
  * Hero con fotografía de fondo:
  * - Escritorio / horizontal: img-hero-1 (cortes a los lados, centro libre para el texto).
- * - Celular / vertical: img-hero-2 (cortes arriba y abajo, que es lo que queda visible al recortar).
+ * - Celular / vertical: img-hero-2-movil (imagen vertical, cortes alrededor y centro libre).
  */
 @Component({
   selector: 'app-hero',
@@ -16,8 +16,8 @@ import { IconComponent } from '../shared/icon.component';
   template: `
     <section class="hero">
       <picture class="bg" aria-hidden="true">
-        <source media="(orientation: portrait) and (max-width: 900px)" srcset="assets/hero/img-hero-2.webp" type="image/webp" />
-        <source media="(orientation: portrait) and (max-width: 900px)" srcset="assets/hero/img-hero-2.jpg" />
+        <source media="(orientation: portrait) and (max-width: 900px)" srcset="assets/hero/img-hero-2-movil.webp" type="image/webp" />
+        <source media="(orientation: portrait) and (max-width: 900px)" srcset="assets/hero/img-hero-2-movil.jpg" />
         <source srcset="assets/hero/img-hero-1.webp" type="image/webp" />
         <img src="assets/hero/img-hero-1.jpg" alt="" fetchpriority="high" decoding="async" />
       </picture>
