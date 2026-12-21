@@ -3,11 +3,14 @@
   "shortName": "Picaso",
   "heroTitle": "Cortes frescos para tu mesa",
   "tagline": "Arma tu pedido y envíalo por WhatsApp.",
-  "whatsapp": "",
-  "phoneDisplay": "",
-  "address": "",
-  "mapsUrl": "",
-  "hours": [],
+  "whatsapp": "2411353720",
+  "phoneDisplay": "(241) 135 3720",
+  "address": "Manuel Ávila Camacho 62, Tercera Secc Sta Martha, 90460 Xaloztoc, Tlax.",
+  "mapsUrl": "https://maps.app.goo.gl/WTGBMoqxkdGQxUVw8",
+  "hours": [
+  { "days": "Lunes a sábado", "time": "8:00 – 18:00" },
+  { "days": "Domingo", "time": "8:00 – 14:00" }
+  ],
   "delivery": {
     "pickup": true,
     "homeDelivery": true
