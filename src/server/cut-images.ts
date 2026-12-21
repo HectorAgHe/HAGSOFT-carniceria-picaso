@@ -55,7 +55,7 @@ function publicDirs(): string[] {
   return [
     process.env['PUBLIC_DIR'],
     join(cwd, 'public'),
-    join(import.meta.dirname, '../browser'),
+    process.env['BROWSER_DIR'], // lo define src/server.ts (build de Angular)
     join(cwd, 'dist/carniceria-picaso/browser'),
   ].filter((d): d is string => !!d);
 }

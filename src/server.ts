@@ -9,6 +9,9 @@ import { join } from 'node:path';
 import { getCatalog, getImageReport, getStoreInfo } from './server/catalog-source';
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
+// cut-images.ts lo usa para verificar fotos; no usa import.meta para poder correr también
+// en las funciones de Vercel (api/), que se compilan como CommonJS.
+process.env['BROWSER_DIR'] ??= browserDistFolder;
 
 const app = express();
 const angularApp = new AngularNodeAppEngine();
